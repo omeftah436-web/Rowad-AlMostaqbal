@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087eae">
+  <title>روّاد المستقبل | مصنع المنظومات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">ر</span><span><b>روّاد المستقبل</b><small>مصنع المنظومات البرمجية</small></span></a>
+    <div class="side-label">مساحة العمل</div>
+    <button class="nav-link active" data-view="dashboard"><span>▦</span> لوحة التحكم</button>
+    <button class="nav-link" data-view="products"><span>▤</span> منظوماتي</button>
+    <button class="nav-link" data-view="showcase"><span>◇</span> المعرض</button>
+    <button class="nav-link" data-view="clients"><span>♧</span> العملاء والتسليم</button>
+    <button class="nav-link" data-view="activity"><span>◷</span> سجل التطوير</button>
+    <div class="sidebar-bottom"><div class="profile-dot">م</div><div><b>مساحة المطوّرة</b><small>إدارة المنتجات</small></div><span class="online"></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">مساحة المطوّرة / <span id="crumb">نظرة عامة</span></span><h1 id="page-title">مرحبًا بك في روّاد المستقبل</h1></div><div class="top-actions"><span class="today" id="today"></span><button class="primary-btn" id="add-top">＋ منظومة جديدة</button></div></header>
+    <section id="dashboard-view" class="view">
+      <div class="welcome"><div><span class="welcome-tag">✨ مساحة أفكارك تتحول إلى منتجات</span><h2>كل منظومة تبدأ بفكرة…<br>وهنا نصنع منها مستقبلًا.</h2><p>تابعي مشاريعك، طوّري منتجاتك، وجهّزيها لتصل إلى عملائها.</p></div><div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cube">✧</div><span class="art-caption">IDEAS → SYSTEMS</span></div></div>
+      <div class="stats-grid" id="stats"></div>
+      <div class="section-heading"><div><h2>أحدث المنظومات</h2><p>ملخص سريع لمنتجاتك ومراحل العمل عليها</p></div><button class="text-btn" data-goto="products">عرض جميع المنظومات ←</button></div>
+      <div class="product-grid" id="recent-products"></div>
+      <div class="bottom-grid"><div class="panel"><div class="panel-head"><div><h3>رحلة المنتج</h3><p>مراحل انتقال المنظومة من الفكرة إلى التسليم</p></div><span class="mini-icon">↗</span></div><div class="pipeline" id="pipeline"></div></div><div class="panel"><div class="panel-head"><div><h3>آخر التحديثات</h3><p>سجل نشاط مساحة العمل</p></div><span class="mini-icon">◷</span></div><div id="recent-activity" class="activity-list"></div></div></div>
+    </section>
+    <section id="products-view" class="view hidden"><div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="search" placeholder="ابحثي باسم المنظومة أو وصفها..."></div><select id="status-filter"><option value="">كل الحالات</option></select><button class="primary-btn" id="add-products">＋ إضافة منظومة</button></div><div class="product-grid" id="all-products"></div><div class="empty hidden" id="empty-products"><span>◇</span><h3>لا توجد منظومات هنا بعد</h3><p>أضيفي أول فكرة وابدئي بتحويلها إلى منتج.</p><button class="primary-btn" id="empty-add">＋ إنشاء منظومة</button></div></section>
+    <section id="showcase-view" class="view hidden"><div class="showcase-banner"><span>واجهة المنتجات</span><h2>منظومات جاهزة لتصنع فرقًا</h2><p>هنا تظهر المنتجات التي اخترتِ عرضها في معرض روّاد المستقبل.</p></div><div class="product-grid" id="showcase-products"></div><div class="empty hidden" id="empty-showcase"><span>◇</span><h3>المعرض ينتظر أول منتجاتك</h3><p>غيّري حالة أي منظومة إلى «في المعرض» لتظهر هنا.</p></div></section>
+    <section id="clients-view" class="view hidden"><div class="section-heading"><div><h2>العملاء والتسليم</h2><p>متابعة عمليات البيع والتسليم المرتبطة بمنظوماتك</p></div></div><div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>المنظومة</th><th>العميل / الجهة</th><th>تاريخ الاتفاق</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody id="clients-table"></tbody></table></div><div class="empty hidden" id="empty-clients"><span>♧</span><h3>لا توجد عمليات تسليم مسجلة</h3><p>سجّلي بيانات العميل من بطاقة المنظومة عند بدء التسليم.</p></div></div></section>
+    <section id="activity-view" class="view hidden"><div class="section-heading"><div><h2>سجل التطوير</h2><p>تاريخ التغييرات التي أجريتها على المنتجات</p></div></div><div class="panel"><div id="full-activity" class="activity-list"></div></div></section>
+    <footer>روّاد المستقبل <span>•</span> نصنع الأفكار، ونبني بها الغد <span class="footer-version">الإصدار الأولي 1.0</span></footer>
+  </main>
+
+  <dialog id="product-dialog" class="modal"><form id="product-form"><div class="modal-head"><div><span class="eyebrow">إدارة المنتجات</span><h2 id="dialog-title">إضافة منظومة جديدة</h2></div><button type="button" class="close-btn" id="close-dialog">×</button></div><input type="hidden" id="product-id"><label>اسم المنظومة<input id="product-name" required maxlength="70" placeholder="مثال: منظومة إدارة المدارس"></label><label>وصف مختصر<textarea id="product-description" rows="3" maxlength="240" placeholder="ما المشكلة التي تحلها هذه المنظومة؟"></textarea></label><div class="form-row"><label>حالة المنتج<select id="product-status"></select></label><label>رقم الإصدار<input id="product-version" placeholder="1.0.0" value="1.0.0"></label></div><label>رابط المعاينة (اختياري)<input id="product-link" type="url" placeholder="https://..."></label><div class="form-row"><label>اسم العميل (اختياري)<input id="product-client" placeholder="اسم المدرسة أو الجهة"></label><label>تاريخ الاتفاق<input id="product-date" type="date"></label></div><label>ملاحظات التطوير<textarea id="product-notes" rows="2" placeholder="ملاحظات أو مهام قادمة..."></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-dialog">إلغاء</button><button class="primary-btn" type="submit">حفظ المنظومة</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
