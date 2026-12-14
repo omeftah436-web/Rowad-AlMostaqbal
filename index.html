@@ -46,7 +46,18 @@
           <div class="builder-hint">💡 اكتبي ما تريدينه بطريقتك العادية، حتى لو كانت الفكرة طويلة وغير مرتبة.</div>
           <button class="primary-btn builder-submit" id="analyze-brief">ترتيب المواصفات وتجهيز وثيقة المشروع ←</button>
         </div>
-        <div class="panel builder-side-panel"><span class="builder-step">كيف ستعمل الفكرة؟</span><div class="builder-steps"><div><b>01</b><span><strong>فهم طلبك</strong><small>قراءة وصف المنظومة وتحديد أهدافها.</small></span></div><div><b>02</b><span><strong>تصميم المواصفات</strong><small>تقسيم المستخدمين والصفحات والوظائف.</small></span></div><div><b>03</b><span><strong>بناء المشروع</strong><small>إنشاء الواجهات والبرمجة وقاعدة البيانات.</small></span></div><div><b>04</b><span><strong>المعاينة والتحسين</strong><small>تجربة المنظومة وتعديلها قبل التسليم.</small></span></div></div><div class="builder-notice"><strong>حالة المحرك</strong><p>تم تنفيذ مخطط قاعدة البيانات، وأُضيف تسجيل الدخول وربط حفظ المنظومات وسجل النشاط سحابيًا. يلزم اختبار إنشاء الحساب والحفظ الفعلي. محرك توليد الكود بالذكاء الاصطناعي لم يُفعّل بعد.</p><span>قاعدة البيانات مهيأة — تسجيل الدخول والحفظ السحابي جاهزان للاختبار</span></div></div>
+        <div class="panel builder-side-panel engine-panel">
+          <div class="engine-heading"><div><span class="builder-step">مركز المتابعة</span><h3>حالة محرك البناء</h3><p>نعرض ما تم تجهيزه فعلًا وما يحتاج إلى استكمال.</p></div><span class="engine-pulse">●</span></div>
+          <div class="engine-status-list">
+            <div class="engine-status-row"><span class="engine-status-icon">▦</span><div class="engine-status-copy"><b>قاعدة البيانات</b><small>تم إنشاء الجداول والسياسات الأساسية في Supabase.</small></div><span class="engine-state state-ready">مهيأة</span></div>
+            <div class="engine-status-row"><span class="engine-status-icon">☁</span><div class="engine-status-copy"><b>الحفظ والمزامنة السحابية</b><small>غير مفعّلة في الواجهة الحالية؛ الدخول أزيل لفتح المنصة مباشرة.</small></div><span class="engine-state state-pending">تحتاج ربطًا</span></div>
+            <div class="engine-status-row"><span class="engine-status-icon">✧</span><div class="engine-status-copy"><b>الذكاء الاصطناعي</b><small>لم يتم ربط مزوّد نموذج ذكاء اصطناعي أو خادم وسيط آمن.</small></div><span class="engine-state state-off">غير متصل</span></div>
+            <div class="engine-status-row"><span class="engine-status-icon">⌘</span><div class="engine-status-copy"><b>مولّد ملفات المنظومات</b><small>إنشاء الواجهات والكود وملفات المشروع تلقائيًا لم يُنفّذ بعد.</small></div><span class="engine-state state-off">قيد البناء</span></div>
+            <div class="engine-status-row"><span class="engine-status-icon">◉</span><div class="engine-status-copy"><b>الاختبار والمعاينة والنشر</b><small>تجهيز بيئة آمنة لاختبار كل مشروع ونشره بصورة مستقلة.</small></div><span class="engine-state state-off">لم يبدأ</span></div>
+          </div>
+          <div class="engine-next-step"><span>المرحلة التالية</span><b>بناء نواة المطوّر الذكي</b><p>سنبدأ بربط وصفك بمحرك ذكاء اصطناعي عبر خادم آمن، ثم توليد مخطط المشروع وقاعدة بياناته وملفاته، مع مراجعة التغييرات قبل تنفيذها.</p></div>
+          <p class="engine-footnote">تنبيه: ترتيب المواصفات الموجود الآن يعمل محليًا ولا يُعدّ توليدًا فعليًا للكود.</p>
+        </div>
       </div>
       <div id="spec-result" class="panel spec-result hidden"></div>
     </section>
