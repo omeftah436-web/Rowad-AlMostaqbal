@@ -60,7 +60,7 @@ async function loadCloudWorkspace(){
  if(pResult.error)throw pResult.error;if(aResult.error)throw aResult.error;
  const remoteProducts=(pResult.data||[]).map(p=>({id:p.id,name:p.name,description:p.description||"",status:p.status,version:p.version||"1.0.0",link:p.preview_url||"",client:p.client_name||"",date:p.agreement_date||"",notes:p.notes||"",updated:dateLabel((p.updated_at||"").slice(0,10)),updatedAt:p.updated_at||""}));
  const pMap=new Map(remoteProducts.map(p=>[p.id,p]));
- for(const p of safeRead(KEY,[])){const remote=pMap.get(p.id);if(!remote||(p.updatedAt&&Date.parse(p.updatedAt)>Date.parse(remote.updatedAt||"")))pMap.set(p.id,p);}
+ for(const p of safeRead(KEY,[])){const remote=pMap.get(p.id);if(!remote||!p.updatedAt||Date.parse(p.updatedAt)>Date.parse(remote.updatedAt||""))pMap.set(p.id,p);}
  products=[...pMap.values()];
  const remoteActivities=(aResult.data||[]).map(a=>({id:a.id,message:a.message,time:a.created_at?new Date(a.created_at).toLocaleString("ar-LY"):nowLabel()}));
  const aMap=new Map(remoteActivities.map(a=>[a.id,a]));
@@ -94,7 +94,7 @@ $("cloud-form")?.addEventListener("submit",async event=>{
   if(error)throw error;if(!data?.session)throw new Error(data?.error||"لم تُرجع خدمة الدخول جلسة صالحة.");
   const {error:setError}=await window.rowadSupabase.auth.setSession(data.session);if(setError)throw setError;
   currentUser=data.session.user;cloudReady=true;await loadCloudWorkspace();updateCloudIndicator();$("cloud-dialog").close();toast("تم تسجيل الدخول وتفعيل المزامنة السحابية.");
- }catch(error){console.error("Username auth:",error);message.textContent=error.message||"تعذر تسجيل الدخول. تأكدي من نشر username-auth وتشغيل ترحيل قاعدة البيانات.";}
+ }catch(error){cloudReady=false;updateCloudIndicator();console.error("Username auth:",error);message.textContent=error.message||"تعذر تسجيل الدخول. تأكدي من نشر username-auth وتشغيل ترحيل قاعدة البيانات.";}
  finally{submit.disabled=false;}
 });
 $("cloud-signout")?.addEventListener("click",async()=>{
