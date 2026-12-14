@@ -11,6 +11,19 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <section id="auth-gate" class="auth-gate">
+    <form id="auth-form" class="auth-card">
+      <div class="auth-mark">ر</div>
+      <span class="eyebrow">مساحة عمل آمنة</span>
+      <h1 id="auth-title">تسجيل الدخول</h1>
+      <p id="auth-subtitle">ادخلي إلى مساحة روّاد المستقبل لمتابعة منظوماتك.</p>
+      <label>البريد الإلكتروني<input id="auth-email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+      <label>كلمة المرور<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="8 أحرف على الأقل"></label>
+      <button class="primary-btn auth-submit" id="auth-submit" type="submit">دخول إلى مساحة العمل</button>
+      <button class="auth-switch" type="button" id="auth-toggle">ليس لديك حساب؟ أنشئي حسابًا</button>
+      <p class="auth-message" id="auth-message" role="status"></p>
+    </form>
+  </section>
   <aside class="sidebar">
     <a class="brand" href="#"><span class="brand-mark">ر</span><span><b>روّاد المستقبل</b><small>مصنع المنظومات البرمجية</small></span></a>
     <div class="side-label">مساحة العمل</div>
@@ -24,7 +37,7 @@
   </aside>
 
   <main class="main">
-    <header class="topbar"><div><span class="eyebrow">مساحة المطوّرة / <span id="crumb">نظرة عامة</span></span><h1 id="page-title">مرحبًا بك في روّاد المستقبل</h1></div><div class="top-actions"><span class="today" id="today"></span><button class="primary-btn" id="add-top">＋ منظومة جديدة</button></div></header>
+    <header class="topbar"><div><span class="eyebrow">مساحة المطوّرة / <span id="crumb">نظرة عامة</span></span><h1 id="page-title">مرحبًا بك في روّاد المستقبل</h1></div><div class="top-actions"><span class="today" id="today"></span><button class="secondary-btn" id="sign-out">تسجيل الخروج</button><button class="primary-btn" id="add-top">＋ منظومة جديدة</button></div></header>
     <section id="dashboard-view" class="view">
       <div class="welcome"><div><span class="welcome-tag">✨ مساحة أفكارك تتحول إلى منتجات</span><h2>كل منظومة تبدأ بفكرة…<br>وهنا نصنع منها مستقبلًا.</h2><p>تابعي مشاريعك، طوّري منتجاتك، وجهّزيها لتصل إلى عملائها.</p></div><div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cube">✧</div><span class="art-caption">IDEAS → SYSTEMS</span></div></div>
       <div class="stats-grid" id="stats"></div>
