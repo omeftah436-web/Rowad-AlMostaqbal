@@ -1,22 +1,22 @@
 {
   "id": "./",
   "name": "روّاد المستقبل",
-  "short_name": "روّاد",
-  "description": "مصنع المنظومات البرمجية",
+  "short_name": "روّاد المستقبل",
+  "description": "مصنع المنظومات البرمجية — حوّلي أفكارك إلى منتجات رقمية",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5f9fb",
+  "background_color": "#062f4b",
   "theme_color": "#087eae",
   "icons": [
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
