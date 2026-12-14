@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#087eae">
+  <meta name="description" content="روّاد المستقبل — مساحة عربية لبناء وإدارة المنظومات البرمجية.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <title>روّاد المستقبل | مصنع المنظومات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +28,7 @@
   </aside>
 
   <main class="main">
-    <header class="topbar"><div><span class="eyebrow">مساحة المطوّرة / <span id="crumb">نظرة عامة</span></span><h1 id="page-title">مرحبًا بك في روّاد المستقبل</h1></div><div class="top-actions"><span class="today" id="today"></span><button class="primary-btn" id="add-top">＋ منظومة جديدة</button></div></header>
+    <header class="topbar"><div><span class="eyebrow">مساحة المطوّرة / <span id="crumb">نظرة عامة</span></span><h1 id="page-title">مرحبًا بك في روّاد المستقبل</h1></div><div class="top-actions"><span class="today" id="today"></span><button class="secondary-btn" id="pwa-install" type="button">تثبيت التطبيق</button><button class="primary-btn" id="add-top">＋ منظومة جديدة</button></div></header>
     <section id="dashboard-view" class="view">
       <div class="welcome"><div><span class="welcome-tag">✨ مساحة أفكارك تتحول إلى منتجات</span><h2>كل منظومة تبدأ بفكرة…<br>وهنا نصنع منها مستقبلًا.</h2><p>تابعي مشاريعك، طوّري منتجاتك، وجهّزيها لتصل إلى عملائها.</p></div><div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cube">✧</div><span class="art-caption">IDEAS → SYSTEMS</span></div></div>
       <div class="stats-grid" id="stats"></div>
@@ -70,5 +74,6 @@
   <script src="supabase-config.js"></script>
   <script src="supabase-client.js"></script>
   <script src="app.js"></script>
+  <script src="pwa.js"></script>
 </body>
 </html>
