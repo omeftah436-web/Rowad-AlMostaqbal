@@ -1,8 +1,10 @@
-const CACHE_NAME = "rowad-pwa-v1";
+const CACHE_NAME = "rowad-pwa-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
+  "./welcome.css",
+  "./welcome.js",
   "./app.js",
   "./supabase-config.js",
   "./supabase-client.js",
