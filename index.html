@@ -55,6 +55,9 @@
 
   <dialog id="product-dialog" class="modal"><form id="product-form"><div class="modal-head"><div><span class="eyebrow">إدارة المنتجات</span><h2 id="dialog-title">إضافة منظومة جديدة</h2></div><button type="button" class="close-btn" id="close-dialog">×</button></div><input type="hidden" id="product-id"><label>اسم المنظومة<input id="product-name" required maxlength="70" placeholder="مثال: منظومة إدارة المدارس"></label><label>وصف مختصر<textarea id="product-description" rows="3" maxlength="240" placeholder="ما المشكلة التي تحلها هذه المنظومة؟"></textarea></label><div class="form-row"><label>حالة المنتج<select id="product-status"></select></label><label>رقم الإصدار<input id="product-version" placeholder="1.0.0" value="1.0.0"></label></div><label>رابط المعاينة (اختياري)<input id="product-link" type="url" placeholder="https://..."></label><div class="form-row"><label>اسم العميل (اختياري)<input id="product-client" placeholder="اسم المدرسة أو الجهة"></label><label>تاريخ الاتفاق<input id="product-date" type="date"></label></div><label>ملاحظات التطوير<textarea id="product-notes" rows="2" placeholder="ملاحظات أو مهام قادمة..."></textarea></label><div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-dialog">إلغاء</button><button class="primary-btn" type="submit">حفظ المنظومة</button></div></form></dialog>
   <div id="toast" class="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-client.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
