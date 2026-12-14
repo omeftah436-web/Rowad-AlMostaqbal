@@ -7,6 +7,8 @@ let activities = [];
 let currentUser = null;
 let cloudReady = false;
 let activeView = "dashboard";
+let authMode = "login";
+let lastGeneratedResult = null;
 const dateLabel = value => value ? new Date(value + "T00:00:00").toLocaleDateString("ar-LY") : "—";
 const nowLabel = () => new Date().toLocaleString("ar-LY",{dateStyle:"medium",timeStyle:"short"});
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -37,6 +39,70 @@ document.addEventListener("click",async event=>{const nav=event.target.closest("
 $("product-form").addEventListener("submit",saveForm);$("close-dialog").addEventListener("click",closeForm);$("cancel-dialog").addEventListener("click",closeForm);$("search").addEventListener("input",render);$("status-filter").addEventListener("change",render);
 $("today").textContent=new Date().toLocaleDateString("ar-LY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});fillStatuses();render();
 
+
+function openCloudDialog(){
+ const dialog=$("cloud-dialog");if(!dialog)return;
+ $("cloud-message").textContent="";$("cloud-signout").classList.toggle("hidden",!currentUser);setAuthMode("login");dialog.showModal();
+}
+function setAuthMode(mode){
+ authMode=mode;$("cloud-title").textContent=mode==="register"?"إنشاء الحساب الأول":"الدخول إلى مساحة العمل";
+ $("cloud-submit").textContent=mode==="register"?"إنشاء الحساب ومزامنة البيانات":"دخول ومزامنة";
+ $("cloud-mode-toggle").textContent=mode==="register"?"العودة إلى تسجيل الدخول":"إنشاء الحساب الأول";
+ $("cloud-signup-wrap").classList.toggle("hidden",mode!=="register");$("cloud-signup-code").required=mode==="register";
+ $("cloud-message").textContent=mode==="register"?"يتطلب إنشاء الحساب رمز التسجيل الذي تضبطينه في أسرار Supabase. لا ترسليه لأحد.":"أدخلي بيانات الحساب الذي أنشأتِه.";
+}
+async function loadCloudWorkspace(){
+ const client=window.rowadSupabase;
+ const [pResult,aResult]=await Promise.all([
+  client.from("workspace_products").select("*").order("updated_at",{ascending:false}),
+  client.from("workspace_activity").select("*").order("created_at",{ascending:false}).limit(60)
+ ]);
+ if(pResult.error)throw pResult.error;if(aResult.error)throw aResult.error;
+ const remoteProducts=(pResult.data||[]).map(p=>({id:p.id,name:p.name,description:p.description||"",status:p.status,version:p.version||"1.0.0",link:p.preview_url||"",client:p.client_name||"",date:p.agreement_date||"",notes:p.notes||"",updated:dateLabel((p.updated_at||"").slice(0,10))}));
+ const pMap=new Map(remoteProducts.map(p=>[p.id,p]));
+ for(const p of safeRead(KEY,[]))if(!pMap.has(p.id))pMap.set(p.id,p);
+ products=[...pMap.values()];
+ const remoteActivities=(aResult.data||[]).map(a=>({id:a.id,message:a.message,time:a.created_at?new Date(a.created_at).toLocaleString("ar-LY"):nowLabel()}));
+ const aMap=new Map(remoteActivities.map(a=>[a.id,a]));
+ for(const a of safeRead(LOG_KEY,[]))if(!aMap.has(a.id))aMap.set(a.id,a);
+ activities=[...aMap.values()].slice(0,60);
+ await save();render();
+}
+function updateCloudIndicator(){
+ const indicator=$("cloud-status"),button=$("cloud-account");
+ if(indicator){indicator.textContent=cloudReady?"مزامنة سحابية مفعّلة":"حفظ محلي";indicator.classList.toggle("is-connected",cloudReady);}
+ if(button)button.textContent=cloudReady?"الحساب متصل":"تفعيل المزامنة";
+}
+async function initCloudAuth(){
+ updateCloudIndicator();if(!window.rowadSupabase)return;
+ try{
+  const {data,error}=await window.rowadSupabase.auth.getSession();if(error)throw error;
+  if(data.session?.user){currentUser=data.session.user;cloudReady=true;await loadCloudWorkspace();}
+ }catch(error){console.error("Cloud initialization:",error);cloudReady=false;currentUser=null;toast("تعذر تحميل المزامنة؛ بقيت البيانات المحلية متاحة.");}
+ updateCloudIndicator();
+}
+$("cloud-account")?.addEventListener("click",openCloudDialog);
+$("close-cloud-dialog")?.addEventListener("click",()=>$("cloud-dialog").close());
+$("cloud-mode-toggle")?.addEventListener("click",()=>setAuthMode(authMode==="login"?"register":"login"));
+$("cloud-form")?.addEventListener("submit",async event=>{
+ event.preventDefault();const message=$("cloud-message"),submit=$("cloud-submit");
+ if(!window.rowadSupabase){message.textContent="تعذر الاتصال بمكتبة Supabase. أعيدي تحميل الصفحة.";return;}
+ const username=$("cloud-username").value.trim(),passcode=$("cloud-passcode").value,signupCode=$("cloud-signup-code").value;
+ submit.disabled=true;message.textContent="جارٍ التحقق من الحساب…";
+ try{
+  const {data,error}=await window.rowadSupabase.functions.invoke("username-auth",{body:{action:authMode,username,passcode,signupCode}});
+  if(error)throw error;if(!data?.session)throw new Error(data?.error||"لم تُرجع خدمة الدخول جلسة صالحة.");
+  const {error:setError}=await window.rowadSupabase.auth.setSession(data.session);if(setError)throw setError;
+  currentUser=data.session.user;cloudReady=true;await loadCloudWorkspace();updateCloudIndicator();$("cloud-dialog").close();toast("تم تسجيل الدخول وتفعيل المزامنة السحابية.");
+ }catch(error){console.error("Username auth:",error);message.textContent=error.message||"تعذر تسجيل الدخول. تأكدي من نشر username-auth وتشغيل ترحيل قاعدة البيانات.";}
+ finally{submit.disabled=false;}
+});
+$("cloud-signout")?.addEventListener("click",async()=>{
+ if(!window.rowadSupabase)return;const {error}=await window.rowadSupabase.auth.signOut();
+ if(error){$("cloud-message").textContent=error.message;return;}
+ currentUser=null;cloudReady=false;updateCloudIndicator();$("cloud-dialog").close();toast("تم تسجيل الخروج. بقيت النسخة المحلية محفوظة على هذا الجهاز.");
+});
+
 function openDeliveryGuide(p, sharedView=false){
  const e=escapeHtml;
  const sections=[
@@ -56,30 +122,67 @@ function openDeliveryGuide(p, sharedView=false){
  tab.document.open();tab.document.write(html);tab.document.close();
 }
 
-function analyzeBrief(){
+async function analyzeBrief(){
  const name=$("builder-name").value.trim()||"مشروع جديد";
  const type=$("builder-type").value;
  const brief=$("builder-brief").value.trim();
  if(brief.length<30){toast("اكتبي وصفًا أوضح للفكرة، 30 حرفًا على الأقل.");$("builder-brief").focus();return;}
- const result=$("spec-result");
- const lines=brief.split(/[،,؛;\\n.]+/).map(x=>x.trim()).filter(x=>x.length>3);
- const unique=[...new Set(lines)].slice(0,14);
- result.innerHTML='<div class="panel-head"><div><h3>مسودة مواصفات المشروع</h3><p>هذه مسودة منظمة من النص الذي أدخلتِه، وليست كودًا مولّدًا.</p></div><span class="status s-progress">مسودة أولية</span></div><h2>'+escapeHtml(name)+'</h2><p class="spec-type">'+escapeHtml(type)+'</p><div class="spec-summary"><b>الوصف الأصلي</b><p>'+escapeHtml(brief)+'</p></div><h4>نقاط ومتطلبات مستخرجة من وصفك</h4><ul>'+unique.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><div class="builder-notice"><strong>الخطوة التالية</strong><p>بعد ربط محرك الذكاء الاصطناعي، سيحوّل هذا الوصف إلى تحليل متطلبات، مخطط صفحات، صلاحيات، تصميم قاعدة بيانات، ثم ملفات المشروع القابلة للمعاينة.</p></div><button class="secondary-btn" id="copy-spec">نسخ وصف المشروع</button>';
+ if(!cloudReady||!window.rowadSupabase){toast("سجّلي الدخول أولًا لتشغيل محرك البناء السحابي.");openCloudDialog();return;}
+ const button=$("analyze-brief"),result=$("spec-result");
+ button.disabled=true;button.textContent="يجري تحليل الفكرة وبناء الملفات…";
  result.classList.remove("hidden");
- $("copy-spec").addEventListener("click",()=>{const textValue="اسم المشروع: "+name+"\\nالنوع: "+type+"\\nالوصف: "+brief;navigator.clipboard?.writeText(textValue).then(()=>toast("تم نسخ وصف المشروع")).catch(()=>toast("تعذر النسخ من هذا المتصفح"));});
- result.scrollIntoView({behavior:"smooth",block:"start"});
+ result.innerHTML='<div class="panel-head"><div><h3>محرك البناء الذكي</h3><p>يجري إرسال الوصف إلى الخادم الآمن…</p></div><span class="status s-progress">قيد التنفيذ</span></div>';
+ try{
+  const {data,error}=await window.rowadSupabase.functions.invoke("ai-builder",{body:{name,type,brief}});
+  if(error)throw error;
+  if(!data||data.error)throw new Error(data?.error||"لم يصل رد صالح من محرك البناء.");
+  lastGeneratedResult=data;renderGeneratedProject(data,name,type);
+  await log("تم توليد مسودة ملفات مشروع: "+name);
+ }catch(error){
+  console.error("AI builder:",error);
+  result.innerHTML='<div class="builder-notice"><strong>تعذر إكمال البناء</strong><p>'+escapeHtml(error.message||"تحققي من نشر دالة ai-builder وترحيل قاعدة البيانات وإضافة GEMINI_API_KEY إلى أسرار Supabase.")+'</p></div>';
+  toast("لم يكتمل التوليد؛ راجعي إعدادات المحرك.");
+ }finally{button.disabled=false;button.textContent="حلّل الفكرة وولّد ملفات المشروع بالذكاء الاصطناعي ←";}
 }
-
+function renderGeneratedProject(payload,name,type){
+ const r=payload.result||{},files=Array.isArray(r.files)?r.files:[];
+ const list=items=>Array.isArray(items)&&items.length?'<ul>'+items.map(x=>'<li>'+escapeHtml(typeof x==="string"?x:(x.name||JSON.stringify(x)))+'</li>').join("")+'</ul>':'<p>لم يحدد النموذج عناصر هنا.</p>';
+ const blocks=items=>Array.isArray(items)&&items.length?items.map(item=>'<div class="generated-block"><h4>'+escapeHtml(item.name||"عنصر")+'</h4><p>'+escapeHtml(item.purpose||"")+'</p>'+list(item.permissions||item.roles||item.fields)+'</div>').join(""):'<p>لا توجد عناصر مقترحة.</p>';
+ let markup='<div class="panel-head"><div><h3>مخرجات البناء الذكي</h3><p>مسودة مولّدة تحتاج مراجعة واختبارًا قبل اعتمادها.</p></div><span class="status s-progress">مسودة مولّدة</span></div>';
+ markup+='<h2>'+escapeHtml(name)+'</h2><p class="spec-type">'+escapeHtml(type)+'</p><div class="generated-summary">'+escapeHtml(r.summary||"ملخص المشروع")+'</div>';
+ markup+='<div class="generated-grid"><section class="generated-block"><h4>الأدوار والصلاحيات</h4>'+blocks(r.roles)+'</section><section class="generated-block"><h4>الصفحات</h4>'+blocks(r.pages)+'</section><section class="generated-block"><h4>جداول البيانات والعلاقات</h4>'+blocks(r.tables)+'</section><section class="generated-block"><h4>اختبارات مقترحة</h4>'+list(r.tests)+'</section></div>';
+ markup+='<section class="generated-block"><h4>أسئلة تحتاج إجابة قبل اعتماد التصميم</h4>'+list(r.questions)+'</section>';
+ markup+='<div class="panel-head" style="margin-top:18px"><div><h3>ملفات المشروع ('+files.length+')</h3><p>يمكن تنزيل الملفات ومراجعتها. لا تُنفّذ تلقائيًا.</p></div><button class="secondary-btn" id="download-project-bundle">تنزيل حزمة JSON</button></div>';
+ markup+='<div class="generated-files">'+files.map((file,i)=>'<details class="generated-file"><summary><code>'+escapeHtml(file.path)+'</code> · '+escapeHtml(file.language||"text")+'</summary><pre class="generated-code">'+escapeHtml(file.content)+'</pre><button class="small-btn" data-download-file="'+i+'">تنزيل هذا الملف</button></details>').join("")+'</div>';
+ const preview=files.find(file=>/\.html?$/i.test(file.path));
+ if(preview)markup+='<h4>معاينة آمنة للواجهة (من دون تشغيل JavaScript)</h4><iframe id="generated-preview" class="generated-preview" sandbox="" title="معاينة HTML آمنة"></iframe>';
+ markup+='<div class="builder-notice"><strong>قبل التسليم أو النشر</strong><p>راجعي الصلاحيات والبيانات، واختبري الملفات ببيانات وهمية. لم تُنفّذ أي تغييرات في قاعدة البيانات ولم يُنشر هذا المشروع.</p></div>';
+ $("spec-result").innerHTML=markup;
+ if(preview){const frame=$("generated-preview");if(frame)frame.srcdoc=preview.content;}
+ $("spec-result").classList.remove("hidden");$("spec-result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function downloadGeneratedFile(index){
+ const file=lastGeneratedResult?.result?.files?.[index];if(!file)return;
+ downloadText(file.path.split("/").pop()||"generated-file.txt",file.content,"text/plain;charset=utf-8");
+}
+function downloadText(filename,content,mime){
+ const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download=filename;a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+document.addEventListener("click",event=>{
+ const fileButton=event.target.closest("[data-download-file]");
+ if(fileButton)downloadGeneratedFile(Number(fileButton.dataset.downloadFile));
+ if(event.target.closest("#download-project-bundle")&&lastGeneratedResult)downloadText("rowad-project-package.json",JSON.stringify(lastGeneratedResult.result,null,2),"application/json;charset=utf-8");
+});
 $("analyze-brief").addEventListener("click",analyzeBrief);
 
-// يبدأ التطبيق مباشرة دون فرض تسجيل دخول.
-// تحفظ البيانات محليًا في هذا المتصفح، ويمكن إضافة المزامنة السحابية الاختيارية لاحقًا.
+// يبدأ التطبيق محليًا، وتُفعّل المزامنة فقط بعد جلسة دخول صحيحة.
 products=safeRead(KEY,[]);
 activities=safeRead(LOG_KEY,[]);
 currentUser=null;
 cloudReady=false;
-
 render();
+initCloudAuth();
 
 (function(){
  const match=location.hash.match(/^#delivery=(.+)$/);
