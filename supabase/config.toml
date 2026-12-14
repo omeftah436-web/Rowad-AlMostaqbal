@@ -1,0 +1,7 @@
+project_id = "jwogxxyqfbiyiakdlbpn"
+
+[functions.username-auth]
+verify_jwt = false
+
+[functions.ai-builder]
+verify_jwt = true
