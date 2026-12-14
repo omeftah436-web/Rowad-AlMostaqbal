@@ -16,6 +16,7 @@
     <div class="side-label">مساحة العمل</div>
     <button class="nav-link active" data-view="dashboard"><span>▦</span> لوحة التحكم</button>
     <button class="nav-link" data-view="products"><span>▤</span> منظوماتي</button>
+    <button class="nav-link" data-view="builder"><span>✦</span> المطوّر الذكي</button>
     <button class="nav-link" data-view="showcase"><span>◇</span> المعرض</button>
     <button class="nav-link" data-view="clients"><span>♧</span> العملاء والتسليم</button>
     <button class="nav-link" data-view="activity"><span>◷</span> سجل التطوير</button>
@@ -35,6 +36,20 @@
     <section id="showcase-view" class="view hidden"><div class="showcase-banner"><span>واجهة المنتجات</span><h2>منظومات جاهزة لتصنع فرقًا</h2><p>هنا تظهر المنتجات التي اخترتِ عرضها في معرض روّاد المستقبل.</p></div><div class="product-grid" id="showcase-products"></div><div class="empty hidden" id="empty-showcase"><span>◇</span><h3>المعرض ينتظر أول منتجاتك</h3><p>غيّري حالة أي منظومة إلى «في المعرض» لتظهر هنا.</p></div></section>
     <section id="clients-view" class="view hidden"><div class="section-heading"><div><h2>العملاء والتسليم</h2><p>متابعة عمليات البيع والتسليم المرتبطة بمنظوماتك</p></div></div><div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>المنظومة</th><th>العميل / الجهة</th><th>تاريخ الاتفاق</th><th>الحالة</th><th>ملاحظات</th></tr></thead><tbody id="clients-table"></tbody></table></div><div class="empty hidden" id="empty-clients"><span>♧</span><h3>لا توجد عمليات تسليم مسجلة</h3><p>سجّلي بيانات العميل من بطاقة المنظومة عند بدء التسليم.</p></div></div></section>
     <section id="activity-view" class="view hidden"><div class="section-heading"><div><h2>سجل التطوير</h2><p>تاريخ التغييرات التي أجريتها على المنتجات</p></div></div><div class="panel"><div id="full-activity" class="activity-list"></div></div></section>
+    <section id="builder-view" class="view hidden">
+      <div class="builder-hero"><div><span class="welcome-tag">✦ مساحة تحويل الأفكار إلى منظومات</span><h2>اكتبي فكرتك بالتفصيل…<br>ونرتّبها إلى خطة بناء واضحة.</h2><p>صفي المنظومة كما تتخيلينها: المستخدمون، الصفحات، الصلاحيات، والوظائف المطلوبة.</p></div><div class="builder-orb">✦</div></div>
+      <div class="builder-layout">
+        <div class="panel builder-input-panel"><div class="panel-head"><div><h3>وصف المنظومة</h3><p>كلما كان الوصف أوضح، كانت مواصفات المشروع أدق.</p></div><span class="mini-icon">✎</span></div>
+          <label class="builder-label" for="builder-name">اسم المشروع المقترح</label><input id="builder-name" class="builder-field" maxlength="80" placeholder="مثال: منظومة إدارة مدرسة">
+          <label class="builder-label" for="builder-type">نوع المنظومة</label><select id="builder-type" class="builder-field"><option>إدارة تعليمية ومدرسية</option><option>إدارة أعمال وشركات</option><option>متجر إلكتروني</option><option>حجوزات ومواعيد</option><option>إدارة مخزون ومبيعات</option><option>منظومة مخصصة أخرى</option></select>
+          <label class="builder-label" for="builder-brief">اشرحي فكرتك بالتفصيل</label><textarea id="builder-brief" class="builder-brief" rows="12" placeholder="مثال: أريد منظومة عربية لإدارة مدرسة. يوجد مدير ومعلمات وأولياء أمور. المدير يضيف الطالبات والمعلمات ويحدد الصلاحيات... أريد تسجيل الحضور والغياب، الدرجات، التقارير، وإشعارات أولياء الأمور. أريد أن تعمل على الهاتف والكمبيوتر، وأن تكون بيانات كل مدرسة مستقلة..."></textarea>
+          <div class="builder-hint">💡 اكتبي ما تريدينه بطريقتك العادية، حتى لو كانت الفكرة طويلة وغير مرتبة.</div>
+          <button class="primary-btn builder-submit" id="analyze-brief">ترتيب المواصفات وتجهيز وثيقة المشروع ←</button>
+        </div>
+        <div class="panel builder-side-panel"><span class="builder-step">كيف ستعمل الفكرة؟</span><div class="builder-steps"><div><b>01</b><span><strong>فهم طلبك</strong><small>قراءة وصف المنظومة وتحديد أهدافها.</small></span></div><div><b>02</b><span><strong>تصميم المواصفات</strong><small>تقسيم المستخدمين والصفحات والوظائف.</small></span></div><div><b>03</b><span><strong>بناء المشروع</strong><small>إنشاء الواجهات والبرمجة وقاعدة البيانات.</small></span></div><div><b>04</b><span><strong>المعاينة والتحسين</strong><small>تجربة المنظومة وتعديلها قبل التسليم.</small></span></div></div><div class="builder-notice"><strong>حالة المحرك</strong><p>واجهة المطوّر الذكي قيد التجهيز. إنشاء الكود تلقائيًا وربطه بمحرك ذكاء اصطناعي يحتاج إلى خادم آمن ومفتاح API؛ لم يتم تفعيل ذلك بعد.</p><span>وضع تأسيسي — لا يوجد توليد برمجي فعلي حتى الآن</span></div></div>
+      </div>
+      <div id="spec-result" class="panel spec-result hidden"></div>
+    </section>
     <footer>روّاد المستقبل <span>•</span> نصنع الأفكار، ونبني بها الغد <span class="footer-version">الإصدار الأولي 1.0</span></footer>
   </main>
 
