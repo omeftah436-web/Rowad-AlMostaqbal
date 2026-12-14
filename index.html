@@ -7,6 +7,7 @@
   <meta name="description" content="روّاد المستقبل — مساحة عربية لبناء وإدارة المنظومات البرمجية.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./welcome.css">
   <link rel="apple-touch-icon" href="./icon.svg">
   <title>روّاد المستقبل | مصنع المنظومات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +16,16 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <section class="launch-screen" id="launch-screen" aria-label="صفحة الترحيب">
+    <div class="launch-glow launch-glow-one"></div><div class="launch-glow launch-glow-two"></div>
+    <div class="launch-content">
+      <div class="launch-main"><div class="launch-brand"><img src="./icon.svg" alt="شعار روّاد المستقبل"><div><strong>روّاد المستقبل</strong><span>مصنع المنظومات البرمجية</span></div></div>
+      <div class="launch-copy"><span class="launch-kicker"><i></i> مساحة الإبداع تبدأ من هنا</span><h1>كل فكرة عظيمة<br><em>تستحق أن ترى النور.</em></h1><p>حوّلي أفكارك إلى منظومات رقمية، تابعي مراحل تطويرها، وجهّزيها لتصل إلى العالم.</p>
+        <button class="launch-enter" id="launch-enter" type="button">ابدئي الآن <span>←</span></button>
+        <div class="launch-footnote"><span>✦</span> فكّري • ابتكري • ابنِي المستقبل</div></div></div>
+      <div class="launch-side-art" aria-hidden="true"><div class="launch-ring ring-a"></div><div class="launch-ring ring-b"></div><div class="launch-ring ring-c"></div><div class="launch-core">ر</div><span class="launch-orbit-dot dot-a"></span><span class="launch-orbit-dot dot-b"></span><span class="launch-orbit-dot dot-c"></span><div class="launch-art-label">IDEAS INTO SYSTEMS</div></div>
+    </div><div class="launch-bottom"><span>روّاد المستقبل</span><span>نصنع الأفكار، ونبني بها الغد</span><span>الإصدار الأولي</span></div>
+  </section>
   <aside class="sidebar">
     <a class="brand" href="#"><span class="brand-mark">ر</span><span><b>روّاد المستقبل</b><small>مصنع المنظومات البرمجية</small></span></a>
     <div class="side-label">مساحة العمل</div>
@@ -75,5 +86,6 @@
   <script src="supabase-client.js"></script>
   <script src="app.js"></script>
   <script src="pwa.js"></script>
+  <script src="welcome.js"></script>
 </body>
 </html>
